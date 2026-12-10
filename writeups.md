@@ -1,80 +1,74 @@
 
 
-#Level 0
+##Level 0
 
  I connected to the Bandit server using the ssh command on port 2220. I used the username bandit0 and the password bandit0 given on the website. Then the login worked .
 
-**
-ssh bandit0@bandit.labs.overthewire.org -p 2220   
-**
 
-#Level 0 to 1
+**ssh bandit0@bandit.labs.overthewire.org -p 2220**
 
- I used the ls command to see the files in the home directory and found a file named readme and opened it with the cat command. The file has the password for the next level.
- The password for the next level is text6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR.
+##Level 0 to 1
+
+ I used the ls command to see the files in the home directory and found a file  readme and opened it with the cat command. The file has the password for the next level.
+ The password for the next level is 6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR.
  
-**
-ls            
-cat readme   
-**
+
+**ls**            
+**cat readme** 
+
 
 ##Level 1 to 2
 
- the file name was just a dash (-). When I tried cat with only the dash, the terminal kept waiting for input. So I used ./ before the name to tell Linux it was a file in the current folder, and the password appeared.
+ the file name was just a dash . When I tried cat with only the dash, it does not worked. So I used ./ before the name to indicate that  it was a file , and the password appeared.
  The password for the next level is PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
-**
-ls
-cat ./-      
-**
+
+**ls**
+**cat ./-**
 
 **Level 2 to 3**
 
-Here the file name had spaces in it, so a normal cat command did not work. I put the file name inside double quotes so that Linux read it as one name. The file opened and showed the password.
-The password for the next level is ```text 7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME ```
+file name had spaces , so normal cat command did not work. I put the file name inside double quotes so that it is read as one name. Then the password appeared.
+The password for the next level is text 7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME 
 
-```bash
-ls
-cat "spaces in this filename"   
-```
+
+**ls**
+**cat "spaces in this filename"**
 
 **Level 3 to 4**
 
-The password was in a hidden file inside the inhere folder. I went into the folder with cd and used ls -a to show the hidden files, which start with a dot. Then I opened the hidden file with cat and got the password.
+I went into the folder with cd and used ls -la to show the hidden files and for long listing, which start with a dot. Then I opened the file with cat and got the password.
 The password for the next level is xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq
-```bash
-cd inhere
-ls -a          
-cat .hidden   
-```
+
+**cd inhere**
+**ls -a**          
+**cat .hidden**
 
 **Level 4 to 5**
 
-The inhere folder had many files with names starting with a dash. I used the file command to check the type of each file. Only one file had human-readable text, so I opened it with cat and got the password.
+ I used the file command to check the type of file. Only one file had human-readable text, so I opened it with cat and got the password.
 The password for the next level is 6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG
-```bash
-cd inhere
-file ./*       
-cat ./-file07 
-```
+
+**cd inhere**
+**file ./***
+**cat ./-file07**
 
 **Level 5 to 6**
 
-In this level, I had to find one file inside many folders with a given size and some other conditions. I used the find command with the size 1033 bytes and the not-executable option. It showed only one file, and I opened it with cat to get the password.
+I used the find command with the size 1033 bytes and the not-executable option. It showed only one file, and I opened it with cat to get the password.
 The password for the next level is pXa26xhMWaC2SvDotA4r9EgZkulOeSBW
-```bash
-cd inhere
-find . -type f -size 1033c ! -executable   
-cat ./maybehere07/.file2                   
-```
+
+**cd inhere**
+**find . -type f -size 1033c ! -executable**  
+**cat ./maybehere07/.file2**
 
 **Level 6 to 7**
 
-The password file was somewhere on the whole server. It had the owner bandit7, the group bandit6 and a size of 33 bytes. I used find from the root folder with these conditions and added 2>/dev/null to hide the error messages. I opened the file it showed and got the password.
+ It had the owner bandit7, the group bandit6 and a size of 33 bytes. I used find from the root folder with these conditions and added 2>/dev/null to hide the error messages. I opened the file it showed and got the password.
 The password for the next level is Bmnnvf82KzQlfxgAI2d1zYbr1u9pr3E3
-```bash
-find / -user bandit7 -group bandit6 -size 33c 2>/dev/null   
-cat /var/lib/dpkg/info/bandit7.password
-```
+
+
+**find / -user bandit7 -group bandit6 -size 33c 2>/dev/null**  
+**cat /var/lib/dpkg/info/bandit7.password**
 
 **Level 7 to 8**
 
