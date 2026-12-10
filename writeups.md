@@ -1,13 +1,13 @@
 
 
-##Level 0
+###Level 0
 
  I connected to the Bandit server using the ssh command on port 2220. I used the username bandit0 and the password bandit0 given on the website. Then the login worked .
 
 
 **ssh bandit0@bandit.labs.overthewire.org -p 2220**
 
-##Level 0 to 1
+###Level 0 to 1
 
  I used the ls command to see the files in the home directory and found a file  readme and opened it with the cat command. The file has the password for the next level.
  The password for the next level is 6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR.
