@@ -4,7 +4,7 @@
 
  I connected to the Bandit server using the ssh command on port 2220. I used the username bandit0 and the password bandit0 given on the website. Then the login worked .
  
-##ssh bandit0@bandit.labs.overthewire.org -p 2220##
+##ssh bandit0@bandit.labs.overthewire.org -p 2220 
 
 ```Level 0 to 1```
 
