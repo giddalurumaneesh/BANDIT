@@ -162,62 +162,61 @@ ssh -i sshkey.private bandit14@localhost -p 2220
 cat /etc/bandit_pass/bandit14
 ```
 
-**Level 14 to 15**
+```Level 14 to 15```
 
 In this level, I had to send the current password to port 30000 on localhost. I used the nc (netcat) command to connect to that port. After I typed the password, the server replied with the password of the next level.
 The password for the next level is
-```bash
+```
 nc localhost 30000   
 ```
 
-**Level 15 to 16**
+```Level 15 to 16```
 
 This time the password had to be sent to port 30001, but using SSL. I used the openssl s_client command to make a secure connection to that port. After I sent the current password, the server gave me the next password.
 The password for the next level is
-```bash
+```
 openssl s_client -connect localhost:30001   
 ```
 
-**Level 16 to 17**
+```Level 16 to 17```
 
 I had to find which port between 31000 and 32000 was open and used SSL. I scanned the ports with nmap and then tried the open ones with openssl s_client. Only one port gave back a private key instead of repeating my message. I saved this key in a file, gave it safe permission and used it to log into the next level.
 The password for the next level is
-```bash
+```
 nmap -p 31000-32000 localhost                
 openssl s_client -connect localhost:31790    
 chmod 600 mykey.private                      
 ssh -i mykey.private bandit17@localhost -p 2220
 ```
 
-**Level 17 to 18**
+```Level 17 to 18```
 
 There were two files, passwords.old and passwords.new, and the password was the only line that was changed. I used the diff command to compare both files. The line shown from the new file was the password.
 The password for the next level is
-```bash
+```
 diff passwords.old passwords.new   
 ```
 
-**Level 18 to 19**
+```Level 18 to 19```
 
 When I logged in, I was thrown out at once because the .bashrc file logs the user out. So I gave the command in the ssh line itself, before the login finished. This way the readme file was shown and I got the password.
 The password for the next level is
-```bash
+```
 ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme  
 ```
-
-**Level 19 to 20**
+```Level 19 to 20```
 
 In this level, there was a special program named bandit20-do that runs commands as the user bandit20. I used it to read the password file of bandit20. The command printed the password on the screen.
 The password for the next level is
-```bash
+```
 ./bandit20-do cat /etc/bandit_pass/bandit20  
 ```
 
-**Level 20 to 21**
+```Level 20 to 21```
 
 There was a program named suconnect that connects to a port and checks if the given password is correct. First I started a listener with nc on a port and put the current password into it in the background. Then I ran suconnect on the same port, and it sent back the next password.
 The password for the next level is
-```bash
+```
 echo "current_password" | nc -l -p 1234 &   
 ./suconnect 1234                            
 ```
