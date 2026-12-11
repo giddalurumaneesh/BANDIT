@@ -154,12 +154,11 @@ cat data8.bin
 
 
 ```Level 13 to 14```
-
-This level gave a private SSH key file named sshkey.private instead of a password. I used this key with the ssh command to log into bandit14 from the same machine. After login, I read the password from the /etc/bandit_pass folder.
-The password for the next level is
+I used scp command (used to download the file in bandit to our server )and changed the permissions of sshkey.private . After login, I read the password from the /etc/bandit_pass folder.The password for the next level is **aaWecNkG4FhxJQxz07uiwzVP6bJiYS65**
 ```
-ssh -i sshkey.private bandit14@localhost -p 2220   
-cat /etc/bandit_pass/bandit14
+scp -P 2220 bandit13@bandit.labs.overthewire.org:sshkey.private .
+chmod 600 sshkey.private 
+ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
 ```
 
 ```Level 14 to 15```
