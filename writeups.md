@@ -154,6 +154,7 @@ cat data8.bin
 
 
 ```Level 13 to 14```
+
 I used scp command (used to download the file in bandit to our server )and changed the permissions of sshkey.private . After login, I read the password from the /etc/bandit_pass folder.The password for the next level is **aaWecNkG4FhxJQxz07uiwzVP6bJiYS65**
 ```
 scp -P 2220 bandit13@bandit.labs.overthewire.org:sshkey.private .
@@ -164,7 +165,7 @@ ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
 ```Level 14 to 15```
 
 In this level, I had to send the current password to port 30000 on localhost. I used the nc (netcat) command to connect to that port. After I typed the password, the server replied with the password of the next level.
-The password for the next level is
+The password for the next level is **pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7**
 ```
 nc localhost 30000   
 ```
