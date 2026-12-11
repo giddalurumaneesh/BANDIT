@@ -1,6 +1,6 @@
 
 
-```Level 0```
+```Level 0``` 
 
  I connected to the Bandit server using the ssh command on port 2220. I used the username bandit0 and the password bandit0 given on the website. Then the login worked .
  
