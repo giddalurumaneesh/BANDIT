@@ -164,7 +164,7 @@ ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
 
 ```Level 14 to 15```
 
-In this level, I had to send the current password to port 30000 on localhost. I used the nc (netcat) command to connect to that port. After I typed the password, the server replied with the password of the next level.
+ I had to send the current password to port 30000 on localhost. I used the nc (netcat) command to connect to that port. After I typed the password, the server replied with the password of the next level.
 The password for the next level is **pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7**
 ```
 nc localhost 30000   
@@ -173,7 +173,8 @@ nc localhost 30000
 ```Level 15 to 16```
 
 This time the password had to be sent to port 30001, but using SSL. I used the openssl s_client command to make a secure connection to that port. After I sent the current password, the server gave me the next password.
-The password for the next level is
+The password for the next level is **kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V**
+
 ```
 openssl s_client -connect localhost:30001   
 ```
