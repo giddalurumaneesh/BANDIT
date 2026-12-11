@@ -193,22 +193,22 @@ ssh -i key bandit17@bandit.labs.oberthewire.org -p 2220
 ```Level 17 to 18```
 
 There were two files, passwords.old and passwords.new, and the password was the only line that was changed. I used the diff command to compare both files. The line shown from the new file was the password.
-The password for the next level is ** **
+The password for the next level is **OQxXZjELndr90zuhOTDYBEomI0SZITXI**
 ```
 diff passwords.old passwords.new   
 ```
 
 ```Level 18 to 19```
 
-When I logged in, I was thrown out at once because the .bashrc file logs the user out. So I gave the command in the ssh line itself, before the login finished. This way the readme file was shown and I got the password.
-The password for the next level is
+ I gave the command in the ssh line itself, before the login finished. This way the readme file was shown and I got the password.
+The password for the next level is **KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI**
 ```
 ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme  
 ```
 ```Level 19 to 20```
 
-In this level, there was a special program named bandit20-do that runs commands as the user bandit20. I used it to read the password file of bandit20. The command printed the password on the screen.
-The password for the next level is
+there was a special program named bandit20-do that runs commands as the user bandit20. I used it to read the password file of bandit20. The command printed the password on the screen.
+The password for the next level is **pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA**
 ```
 ./bandit20-do cat /etc/bandit_pass/bandit20  
 ```
@@ -216,7 +216,7 @@ The password for the next level is
 ```Level 20 to 21```
 
 There was a program named suconnect that connects to a port and checks if the given password is correct. First I started a listener with nc on a port and put the current password into it in the background. Then I ran suconnect on the same port, and it sent back the next password.
-The password for the next level is
+The password for the next level is ****
 ```
 echo "current_password" | nc -l -p 1234 &   
 ./suconnect 1234                            
