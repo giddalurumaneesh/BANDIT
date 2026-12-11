@@ -155,11 +155,11 @@ cat data8.bin
 
 ```Level 13 to 14```
 
-I used scp command (used to download the file in bandit to our server )and changed the permissions of sshkey.private . After login, I read the password from the /etc/bandit_pass folder.The password for the next level is **aaWecNkG4FhxJQxz07uiwzVP6bJiYS65**
+I used cat command and copied the txt  and left the bandit server , used nano command to store the text in the file key and  changed the permissions of file key .used the ssh and logined , used ls and got the password.The password for the next level is **aaWecNkG4FhxJQxz07uiwzVP6bJiYS65**
 ```
-scp -P 2220 bandit13@bandit.labs.overthewire.org:sshkey.private .
-chmod 600 sshkey.private 
-ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
+cat ssh.privatekey
+chmod 600 key
+ssh -i key bandit14@bandit.labs.overthewire.org -p 2220
 ```
 
 ```Level 14 to 15```
@@ -181,19 +181,19 @@ openssl s_client -connect localhost:30001
 
 ```Level 16 to 17```
 
-I had to find which port between 31000 and 32000 was open and used SSL. I scanned the ports with nmap and then tried the open ones with openssl s_client. Only one port gave back a private key instead of repeating my message. I saved this key in a file, gave it safe permission and used it to log into the next level.
-The password for the next level is
+I had to find which port between 31000 and 32000 was open and used SSL. I scanned the ports with nmap and then tried the open ones with openssl s_client. Only one port gave back a private key instead of repeating my message. I saved this key in a file named key, gave it safe permission and used it to log into the next level.
+The password for the next level is **pWXMAZoxGC8JmDMfmT5MGEsobMM3vnj2**
 ```
 nmap -p 31000-32000 localhost                
 openssl s_client -connect localhost:31790    
-chmod 600 mykey.private                      
-ssh -i mykey.private bandit17@localhost -p 2220
+chmod 600 key                     
+ssh -i key bandit17@bandit.labs.oberthewire.org -p 2220
 ```
 
 ```Level 17 to 18```
 
 There were two files, passwords.old and passwords.new, and the password was the only line that was changed. I used the diff command to compare both files. The line shown from the new file was the password.
-The password for the next level is
+The password for the next level is ** **
 ```
 diff passwords.old passwords.new   
 ```
