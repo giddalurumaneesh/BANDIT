@@ -215,9 +215,9 @@ The password for the next level is **pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA**
 
 ```Level 20 to 21```
 
-There was a program named suconnect that connects to a port and checks if the given password is correct. First I started a listener with nc on a port and put the current password into it in the background. Then I ran suconnect on the same port, and it sent back the next password.
-The password for the next level is ****
+There was a program named suconnect that connects to a port and checks if the given password is correct. First I started a listener with nc on one terminal and put the current password into it in the background. Then I ran suconnect on the another terminal, and it sent back the next password in firat terminal.
+The password for the next level is **bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY**
 ```
-echo "current_password" | nc -l -p 1234 &   
+ nc -lpv 1234 &   
 ./suconnect 1234                            
 ```
